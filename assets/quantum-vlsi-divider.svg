@@ -1,0 +1,23 @@
+<svg width="1200" height="24" viewBox="0 0 1200 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="divLine" x1="0" y1="12" x2="1200" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D1117" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#F59E0B" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#00F0FF" stop-opacity="1"/>
+      <stop offset="75%" stop-color="#A855F7" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .div-pulse {
+      stroke-dasharray: 120 1080;
+      animation: glide 3.6s linear infinite;
+    }
+    @keyframes glide {
+      from { stroke-dashoffset: 1200; }
+      to { stroke-dashoffset: 0; }
+    }
+  </style>
+  <line x1="20" y1="12" x2="1180" y2="12" stroke="#1E293B" stroke-width="1.5"/>
+  <line x1="20" y1="12" x2="1180" y2="12" stroke="url(#divLine)" stroke-width="2.5" stroke-linecap="round" class="div-pulse"/>
+</svg>

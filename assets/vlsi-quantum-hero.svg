@@ -1,0 +1,248 @@
+<svg width="1200" height="360" viewBox="0 0 1200 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="50%" stop-color="#0D1322"/>
+      <stop offset="100%" stop-color="#090D18"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="340" y1="120" x2="860" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="vlsiGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="quantumCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <radialGradient id="dieGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blochGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.24"/>
+      <stop offset="65%" stop-color="#A855F7" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="gridPattern" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1E293B" stroke-width="0.7" opacity="0.45"/>
+    </pattern>
+    <filter id="glowCyan" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glowGold" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .trace-pulse {
+      stroke-dasharray: 18 140;
+      animation: flowForward 3.2s linear infinite;
+    }
+    .trace-pulse-rev {
+      stroke-dasharray: 14 120;
+      animation: flowReverse 2.8s linear infinite;
+    }
+    .trace-pulse-slow {
+      stroke-dasharray: 22 180;
+      animation: flowForward 4.5s linear infinite;
+    }
+    .q-pulse {
+      stroke-dasharray: 16 110;
+      animation: flowForward 2.4s linear infinite;
+    }
+    .orbit-ring {
+      transform-origin: 1020px 150px;
+      animation: pulseOpacity 4s ease-in-out infinite;
+    }
+    .qubit-orb {
+      animation: qubitBob 3.6s ease-in-out infinite;
+    }
+    .die-core-pulse {
+      animation: coreGlow 3s ease-in-out infinite;
+    }
+    .status-dot {
+      animation: blinkDot 1.8s ease-in-out infinite;
+    }
+    @keyframes flowForward {
+      from { stroke-dashoffset: 160; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes flowReverse {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 140; }
+    }
+    @keyframes pulseOpacity {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 0.95; }
+    }
+    @keyframes qubitBob {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(6px, -8px); }
+    }
+    @keyframes coreGlow {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+  </style>
+
+  <!-- Outer Canvas -->
+  <rect x="2" y="2" width="1196" height="356" rx="16" fill="url(#bgGrad)" stroke="#1E293B" stroke-width="2"/>
+  <rect x="2" y="2" width="1196" height="356" rx="16" fill="url(#gridPattern)"/>
+
+  <!-- Ambient Glows -->
+  <circle cx="175" cy="175" r="145" fill="url(#dieGlow)"/>
+  <circle cx="1020" cy="150" r="150" fill="url(#blochGlow)"/>
+
+  <!-- ==================== LEFT WING: VLSI SILICON DIE & TRACES ==================== -->
+  <g id="vlsi-wing">
+    <g stroke="#1E3A3A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 125 140 H 72 L 45 113 H 18"/>
+      <path d="M 125 162 H 55 L 35 182 H 18"/>
+      <path d="M 125 188 H 65 L 40 213 H 18"/>
+      <path d="M 125 210 H 80 L 52 238 H 18"/>
+      <path d="M 150 125 V 72 L 122 44 H 60"/>
+      <path d="M 175 125 V 55 L 200 30 H 275"/>
+      <path d="M 200 125 V 78 L 228 50 H 310"/>
+      <path d="M 225 150 H 282 L 308 124 H 345"/>
+      <path d="M 225 175 H 328"/>
+      <path d="M 225 200 H 278 L 308 230 H 345"/>
+      <path d="M 150 225 V 280 L 120 310 H 55"/>
+      <path d="M 175 225 V 298 L 202 325 H 280"/>
+      <path d="M 200 225 V 270 L 230 300 H 315"/>
+    </g>
+
+    <g fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#glowGold)">
+      <path d="M 125 140 H 72 L 45 113 H 18" stroke="#FBBF24" class="trace-pulse"/>
+      <path d="M 125 188 H 65 L 40 213 H 18" stroke="#10B981" class="trace-pulse-rev"/>
+      <path d="M 175 125 V 55 L 200 30 H 275" stroke="#F59E0B" class="trace-pulse-slow"/>
+      <path d="M 225 150 H 282 L 308 124 H 345" stroke="#34D399" class="trace-pulse"/>
+      <path d="M 225 175 H 328" stroke="#FBBF24" class="trace-pulse-rev"/>
+      <path d="M 225 200 H 278 L 308 230 H 345" stroke="#10B981" class="trace-pulse-slow"/>
+      <path d="M 175 225 V 298 L 202 325 H 280" stroke="#F59E0B" class="trace-pulse"/>
+    </g>
+
+    <g fill="#0B0F19" stroke="#F59E0B" stroke-width="1.6">
+      <circle cx="45" cy="113" r="3.5"/>
+      <circle cx="55" cy="182" r="3.5" stroke="#10B981"/>
+      <circle cx="275" cy="30" r="3.5"/>
+      <circle cx="310" cy="50" r="3.5" stroke="#10B981"/>
+      <circle cx="345" cy="124" r="3.5" stroke="#10B981"/>
+      <circle cx="328" cy="175" r="3.5"/>
+      <circle cx="345" cy="230" r="3.5" stroke="#10B981"/>
+      <circle cx="280" cy="325" r="3.5"/>
+    </g>
+
+    <rect x="125" y="125" width="100" height="100" rx="10" fill="#111827" stroke="url(#vlsiGold)" stroke-width="2.2"/>
+    <rect x="134" y="134" width="82" height="82" rx="6" fill="#0B1120" stroke="#334155" stroke-width="1"/>
+
+    <g class="die-core-pulse">
+      <rect x="140" y="140" width="33" height="32" rx="3" fill="#10B981" fill-opacity="0.16" stroke="#10B981" stroke-width="1"/>
+      <text x="156.5" y="160" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700" text-anchor="middle">RTL</text>
+
+      <rect x="177" y="140" width="33" height="32" rx="3" fill="#F59E0B" fill-opacity="0.16" stroke="#F59E0B" stroke-width="1"/>
+      <text x="193.5" y="160" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="700" text-anchor="middle">QEC</text>
+
+      <rect x="140" y="176" width="33" height="34" rx="3" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-width="1"/>
+      <text x="156.5" y="197" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="700" text-anchor="middle">GDS</text>
+
+      <rect x="177" y="176" width="33" height="34" rx="3" fill="#A855F7" fill-opacity="0.18" stroke="#A855F7" stroke-width="1"/>
+      <text x="193.5" y="197" fill="#D8B4FE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700" text-anchor="middle">IQPT</text>
+    </g>
+
+    <circle cx="131" cy="131" r="2.2" fill="#FBBF24"/>
+    <text x="44" y="338" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="1.2">VLSI // VERILOG → SYNOPSYS GDS</text>
+  </g>
+
+  <!-- ==================== CENTER: IDENTITY & HERO TYPOGRAPHY ==================== -->
+  <g id="center-hero">
+    <rect x="415" y="54" width="370" height="28" rx="14" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
+    <circle cx="435" cy="68" r="4" fill="#00F0FF" class="status-dot"/>
+    <text x="606" y="72" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" letter-spacing="1.6" text-anchor="middle">VLSI ARCHITECTURE  ×  QUANTUM TECH</text>
+
+    <text x="600" y="156" fill="url(#titleGrad)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="46" font-weight="800" letter-spacing="1.2" text-anchor="middle">SHARAVANA KUMAR</text>
+
+    <text x="600" y="196" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" letter-spacing="0.4" text-anchor="middle">EE-VLSI Engineering  •  Semiconductor Intern  •  RIT Quantum Lab</text>
+
+    <line x1="435" y1="224" x2="765" y2="224" stroke="#1E293B" stroke-width="1.5"/>
+    <line x1="525" y1="224" x2="675" y2="224" stroke="url(#quantumCyan)" stroke-width="2.5" stroke-linecap="round"/>
+
+    <rect x="380" y="248" width="440" height="44" rx="10" fill="#0B1120" stroke="#1E293B" stroke-width="1.2"/>
+    <text x="600" y="275" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" text-anchor="middle">
+      <tspan fill="#10B981">● @sharavana864</tspan>
+      <tspan fill="#475569">  |  </tspan>
+      <tspan fill="#FBBF24">RTL · ASIC · QEC</tspan>
+      <tspan fill="#475569">  |  </tspan>
+      <tspan fill="#38BDF8">|ψ⟩ = α|0⟩ + β|1⟩</tspan>
+    </text>
+  </g>
+
+  <!-- ==================== RIGHT WING: BLOCH SPHERE & QUANTUM CIRCUIT ==================== -->
+  <g id="quantum-wing">
+    <g class="orbit-ring">
+      <circle cx="1020" cy="145" r="72" fill="#0B1120" fill-opacity="0.55" stroke="#00F0FF" stroke-opacity="0.45" stroke-width="1.5"/>
+      <ellipse cx="1020" cy="145" rx="72" ry="22" fill="none" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.3" stroke-dasharray="4 4"/>
+      <ellipse cx="1020" cy="145" rx="24" ry="72" fill="none" stroke="#A855F7" stroke-opacity="0.45" stroke-width="1.2"/>
+    </g>
+
+    <line x1="1020" y1="62" x2="1020" y2="228" stroke="#64748B" stroke-width="1.1" stroke-dasharray="3 3"/>
+    <line x1="938" y1="145" x2="1102" y2="145" stroke="#64748B" stroke-width="1.1" stroke-dasharray="3 3"/>
+
+    <text x="1020" y="54" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" text-anchor="middle">|0⟩</text>
+    <text x="1020" y="244" fill="#A855F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" text-anchor="middle">|1⟩</text>
+    <text x="1116" y="149" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" text-anchor="middle">|+⟩</text>
+
+    <g class="qubit-orb" filter="url(#glowCyan)">
+      <line x1="1020" y1="145" x2="1064" y2="100" stroke="url(#quantumCyan)" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="1020" cy="145" r="3.5" fill="#F8FAFC"/>
+      <circle cx="1064" cy="100" r="6" fill="#00F0FF"/>
+      <circle cx="1064" cy="100" r="11" fill="#00F0FF" fill-opacity="0.22"/>
+      <text x="1081" y="96" fill="#E0F2FE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">|ψ⟩</text>
+    </g>
+
+    <g transform="translate(865, 258)">
+      <line x1="28" y1="14" x2="295" y2="14" stroke="#334155" stroke-width="1.8"/>
+      <line x1="28" y1="42" x2="295" y2="42" stroke="#334155" stroke-width="1.8"/>
+
+      <line x1="28" y1="14" x2="295" y2="14" stroke="#00F0FF" stroke-width="2" class="q-pulse" filter="url(#glowCyan)"/>
+      <line x1="28" y1="42" x2="295" y2="42" stroke="#A855F7" stroke-width="2" class="q-pulse" filter="url(#glowCyan)"/>
+
+      <text x="0" y="18" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">q0</text>
+      <text x="0" y="46" fill="#D8B4FE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">q1</text>
+
+      <rect x="64" y="2" width="24" height="24" rx="4" fill="#0F172A" stroke="#00F0FF" stroke-width="1.6"/>
+      <text x="76" y="18" fill="#00F0FF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" text-anchor="middle">H</text>
+
+      <line x1="142" y1="14" x2="142" y2="42" stroke="#A855F7" stroke-width="2"/>
+      <circle cx="142" cy="14" r="4.5" fill="#A855F7"/>
+      <circle cx="142" cy="42" r="9" fill="#0F172A" stroke="#A855F7" stroke-width="1.8"/>
+      <line x1="136" y1="42" x2="148" y2="42" stroke="#A855F7" stroke-width="1.6"/>
+      <line x1="142" y1="36" x2="142" y2="48" stroke="#A855F7" stroke-width="1.6"/>
+
+      <rect x="195" y="30" width="32" height="24" rx="4" fill="#0F172A" stroke="#38BDF8" stroke-width="1.6"/>
+      <text x="211" y="46" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" text-anchor="middle">RZ</text>
+
+      <rect x="256" y="2" width="26" height="24" rx="4" fill="#0F172A" stroke="#10B981" stroke-width="1.6"/>
+      <path d="M 262 20 A 7 7 0 0 1 276 20" fill="none" stroke="#10B981" stroke-width="1.5"/>
+      <line x1="269" y1="20" x2="275" y2="10" stroke="#10B981" stroke-width="1.5"/>
+    </g>
+
+    <text x="1152" y="338" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="1.2" text-anchor="end">QUANTUM // QKD · SURFACE CODE</text>
+  </g>
+</svg>
